@@ -1,0 +1,151 @@
+const form = document.querySelector("#prediction-form");
+const formMessage = document.querySelector("#form-message");
+const result = document.querySelector("#result");
+const priceElement = document.querySelector("#predicted-price");
+const specList = document.querySelector("#spec-list");
+const submitButton = form.querySelector('button[type="submit"]');
+const buttonLabel = submitButton.querySelector(".button-label");
+const resetButton = document.querySelector("#reset-result");
+
+function getPayload() {
+  const data = new FormData(form);
+  const payload = {
+    capacity_gb: Number(data.get("capacity_gb")),
+    cas_latency: Number(data.get("cas_latency")),
+    release_year: Number(data.get("release_year")),
+    warranty_years: Number(data.get("warranty_years")),
+    ram_type: data.get("ram_type"),
+    brand: data.get("brand"),
+    form_factor: data.get("form_factor"),
+    use_case: data.get("use_case"),
+    rgb_lighting: Number(data.get("rgb_lighting")),
+    heatsink_included: Number(data.get("heatsink_included"))
+  };
+
+  const clockSpeed = data.get("clock_speed_mhz");
+  if (clockSpeed) payload.clock_speed_mhz = Number(clockSpeed);
+  return payload;
+}
+
+function validatePayload(payload) {
+  const requiredFields = [
+    "capacity_gb", "cas_latency", "release_year", "warranty_years",
+    "ram_type", "brand", "form_factor", "use_case", "rgb_lighting", "heatsink_included"
+  ];
+
+  if (requiredFields.some((field) => payload[field] === "" || payload[field] === null || Number.isNaN(payload[field]))) {
+    return "Complete every required field before predicting.";
+  }
+  if (payload.capacity_gb < 1 || payload.cas_latency < 1 || payload.warranty_years < 0) {
+    return "Check the numeric values and try again.";
+  }
+  return "";
+}
+
+function setLoading(isLoading) {
+  submitButton.disabled = isLoading;
+  submitButton.classList.toggle("is-loading", isLoading);
+  buttonLabel.textContent = isLoading ? "Calculating..." : "Predict Price";
+}
+
+function extractPrediction(data) {
+  if (typeof data === "number") return data;
+  return data.predicted_price ?? data.prediction ?? data.price_usd ?? data.price;
+}
+
+function formatSpecValue(key, value) {
+  if (key === "clock_speed_mhz") return value ? `${value} MHz` : "Not provided";
+  if (["rgb_lighting", "heatsink_included"].includes(key)) return value === 1 ? "Yes" : "No";
+  if (key === "capacity_gb") return `${value} GB`;
+  if (key === "warranty_years") return `${value} years`;
+  return value;
+}
+
+function showResult(payload, prediction) {
+  const labels = {
+    capacity_gb: "Capacity",
+    clock_speed_mhz: "Clock speed",
+    cas_latency: "CAS latency",
+    release_year: "Release year",
+    warranty_years: "Warranty",
+    ram_type: "RAM type",
+    brand: "Brand",
+    form_factor: "Form factor",
+    use_case: "Use case",
+    rgb_lighting: "RGB lighting",
+    heatsink_included: "Heatsink"
+  };
+
+  priceElement.textContent = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2
+  }).format(prediction);
+
+  specList.replaceChildren();
+  Object.entries(payload).forEach(([key, value]) => {
+    const wrapper = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = labels[key];
+    description.textContent = formatSpecValue(key, value);
+    wrapper.append(term, description);
+    specList.append(wrapper);
+  });
+
+  result.hidden = false;
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const payload = getPayload();
+  const validationError = validatePayload(payload);
+
+  formMessage.textContent = validationError;
+  formMessage.className = validationError ? "error" : "";
+  if (validationError) {
+    form.reportValidity();
+    return;
+  }
+
+  setLoading(true);
+  result.hidden = true;
+
+  try {
+    const response = await fetch("/prediction", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      let detail = "Unable to calculate a price.";
+      try {
+        const errorBody = await response.json();
+        detail = errorBody.detail || errorBody.message || detail;
+      } catch (_) { }
+      throw new Error(detail);
+    }
+
+    const data = await response.json();
+    const prediction = Number(extractPrediction(data));
+    if (!Number.isFinite(prediction)) throw new Error("The server returned an invalid prediction.");
+
+    formMessage.textContent = "";
+    showResult(payload, prediction);
+  } catch (error) {
+    formMessage.textContent = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+    formMessage.className = "error";
+  } finally {
+    setLoading(false);
+  }
+});
+
+resetButton.addEventListener("click", () => {
+  result.hidden = true;
+  form.reset();
+  formMessage.textContent = "";
+  document.querySelector("#predictor").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#capacity_gb").focus();
+});

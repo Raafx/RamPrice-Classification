@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate RAM prices with a machine learning powered calculator.">
+  <title>RAM Worth | Price Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RAM Worth home">
+      <span class="brand-mark" aria-hidden="true">RW</span>
+      <span>RAM WORTH</span>
+    </a>
+    <a class="nav-link" href="#predictor">Predict now <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> ML POWERED PRICE ESTIMATOR</div>
+        <h1 id="hero-title">KNOW YOUR<br><span>RAM'S WORTH.</span></h1>
+        <p>Turn your memory module specs into a market-smart estimate using machine learning.</p>
+        <a class="cta" href="#predictor">Predict Price <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-art" aria-label="Decorative RAM module illustration">
+        <div class="grid-lines"></div>
+        <div class="module module-back">
+          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
+          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="module module-front">
+          <div class="module-label">DDR5 / 32GB</div>
+          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
+          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
+          <div class="pins"></div>
+        </div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="speed-tag">FAST<br><strong>+6400</strong></div>
+      </div>
+    </section>
+
+    <section class="predictor" id="predictor" aria-labelledby="predictor-title">
+      <div class="section-heading">
+        <p>01 / CONFIGURE</p>
+        <h2 id="predictor-title">BUILD THE SPECS</h2>
+      </div>
+
+      <form id="prediction-form" novalidate>
+        <fieldset>
+          <legend><span>01</span> Core specifications</legend>
+          <div class="field-grid">
+            <label class="field">
+              <span>Capacity <b>(GB)</b></span>
+              <small>Memory capacity</small>
+              <select name="capacity_gb" id="capacity_gb" required>
+                <option value="" selected disabled>Select capacity (GB)</option>
+                <option>4</option>
+                <option>8</option>
+                <option>16</option>
+                <option>32</option>
+                <option>64</option>
+                <option>128</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Clock Speed <b>(MHz)</b></span>
+              <small>Optional</small>
+              <input type="number" name="clock_speed_mhz" id="clock_speed_mhz" min="1" max="10000" step="1" placeholder="3600">
+            </label>
+            <label class="field">
+              <span>CAS Latency</span>
+              <small>Column access strobe</small>
+              <input type="number" name="cas_latency" id="cas_latency" min="1" max="100" step="1" placeholder="18" required>
+            </label>
+            <label class="field">
+              <span>Release Year</span>
+              <small>Market release year</small>
+              <input type="number" name="release_year" id="release_year" min="2012" max="2027" step="1" placeholder="2024" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> Module details</legend>
+          <div class="field-grid">
+            <label class="field">
+              <span>Warranty <b>(Years)</b></span>
+              <small>Manufacturer coverage</small>
+              <input type="number" name="warranty_years" id="warranty_years" min="1" max="10" step="1" placeholder="5" required>
+            </label>
+            <label class="field">
+              <span>RAM Type</span>
+              <small>Memory generation</small>
+              <select name="ram_type" id="ram_type" required>
+                <option value="" selected disabled>Select type</option>
+                <option>DDR3</option>
+                <option>DDR4</option>
+                <option>DDR5</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Brand</span>
+              <small>Module manufacturer</small>
+              <select name="brand" id="brand" required>
+                <option value="" selected disabled>Select brand</option>
+                <option>Corsair</option>
+                <option>Crucial</option>
+                <option>G.Skill</option>
+                <option>Kingston</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Form Factor</span>
+              <small>Physical design</small>
+              <select name="form_factor" id="form_factor" required>
+                <option value="" selected disabled>Select form factor</option>
+                <option>DIMM</option>
+                <option>SO-DIMM</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> Features</legend>
+          <div class="field-grid three-up">
+            <label class="field">
+              <span>Use Case</span>
+              <small>Primary purpose</small>
+              <select name="use_case" id="use_case" required>
+                <option value="" selected disabled>Select use case</option>
+                <option>Gaming</option>
+                <option>Laptop</option>
+                <option>Server</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>RGB Lighting</span>
+              <small>Programmable LEDs</small>
+              <select name="rgb_lighting" id="rgb_lighting" required>
+                <option value="" selected disabled>Select option</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Heatsink Included</span>
+              <small>Cooling hardware</small>
+              <select name="heatsink_included" id="heatsink_included" required>
+                <option value="" selected disabled>Select option</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <p id="form-message" role="alert"></p>
+          <button class="predict-button" type="submit">
+            <span class="button-label">Predict Price</span>
+            <span class="button-icon" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </form>
+
+      <section class="result" id="result" aria-live="polite" hidden>
+        <div class="result-summary">
+          <p>ESTIMATED MARKET VALUE</p>
+          <div class="price" id="predicted-price">$0.00</div>
+        </div>
+        <div class="result-details">
+          <div class="details-heading">
+            <h3>Your specs</h3>
+            <span>RESULT / 01</span>
+          </div>
+          <dl id="spec-list"></dl>
+          <button class="reset-button" type="button" id="reset-result">Make another prediction <span aria-hidden="true">↻</span></button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>RAM WORTH / EST. 2026</span>
+    <span>DATA-DRIVEN MEMORY PRICING</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
