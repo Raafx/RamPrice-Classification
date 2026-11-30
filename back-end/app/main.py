@@ -1,0 +1,35 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import joblib
+import pandas as pd
+class DataInputFeatures(BaseModel):
+    capacity_gb: int              
+    clock_speed_mhz:float       
+    cas_latency:int               
+    release_year:int              
+    warranty_years:int            
+    ram_type:str                    
+    brand:str                       
+    form_factor:str                 
+    use_case:str                    
+    rgb_lighting:float          
+    heatsink_included:int         
+    
+
+app = FastAPI()
+
+
+@app.post("/data_features")
+async def predict(data:DataInputFeatures):
+    model = joblib.load("../models/gb_model_pipeline.joblib")
+    
+    data_input = pd.DataFrame([data.model_dump()])
+    
+    predcition = round((float(model.predict(data_input)[0])),2)
+    
+    return {"data_input": data_input.to_dict(orient="records"),
+            "prediction":{
+                "usd":predcition,
+                "rupiah":predcition*18400
+            }}
+
