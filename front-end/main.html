@@ -10,52 +10,65 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
-  <header class="topbar">
+<body data-theme="light">
+  <header class="topbar" data-reveal-stagger>
     <a class="brand" href="#" aria-label="RAM Worth home">
       <span class="brand-mark" aria-hidden="true">RW</span>
       <span>RAM WORTH</span>
     </a>
-    <a class="nav-link" href="#predictor">Predict now <span aria-hidden="true">↘</span></a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-label">Dark mode</span>
+      </button>
+    </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
+      <div class="hero-copy" data-reveal-stagger>
         <div class="eyebrow"><span></span> ML POWERED PRICE ESTIMATOR</div>
         <h1 id="hero-title">KNOW YOUR<br><span>RAM'S WORTH.</span></h1>
         <p>Turn your memory module specs into a market-smart estimate using machine learning.</p>
         <a class="cta" href="#predictor">Predict Price <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="hero-art" aria-label="Decorative RAM module illustration">
-        <div class="grid-lines"></div>
-        <div class="module module-back">
-          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
-          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="module module-front">
-          <div class="module-label">DDR5 / 32GB</div>
-          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
-          <div class="chip-row"><i></i><i></i><i></i><i></i></div>
-          <div class="pins"></div>
-        </div>
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="speed-tag">FAST<br><strong>+6400</strong></div>
+      <div class="hero-art" data-reveal>
+        <svg class="ram-illustration" viewBox="0 0 640 360" role="img" aria-label="Two overlapping floating RAM modules">
+          <defs>
+            <g id="ram-module">
+              <path d="M88 91h430l40 38v117H82V105z" fill="var(--slate)" stroke="var(--ink)" stroke-width="9" />
+              <path d="M102 106h409l23 22v23H96v-34z" fill="var(--green)" stroke="var(--ink)" stroke-width="6" />
+              <text x="112" y="139" fill="var(--ink)" font-family="DM Mono, monospace" font-size="17" font-weight="600">DDR5 / 32GB</text>
+              <g fill="var(--green)" stroke="var(--pale)" stroke-width="5">
+                <rect x="106" y="168" width="72" height="52" />
+                <rect x="199" y="168" width="72" height="52" />
+                <rect x="292" y="168" width="72" height="52" />
+                <rect x="385" y="168" width="72" height="52" />
+                <rect x="478" y="168" width="42" height="52" />
+              </g>
+              <path d="M95 246h145v13h62v-13h240" fill="none" stroke="var(--ink)" stroke-width="8" />
+              <path d="M102 247v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18m110-18v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18m18-18v18" stroke="var(--pale)" stroke-width="8" />
+            </g>
+          </defs>
+          <ellipse class="ram-shadow" cx="320" cy="292" rx="218" ry="18" />
+          <g class="ram-module-float">
+            <use class="ram-module-back" href="#ram-module" transform="translate(32 -34)" />
+            <use href="#ram-module" />
+          </g>
+        </svg>
       </div>
     </section>
 
     <section class="predictor" id="predictor" aria-labelledby="predictor-title">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal-stagger>
         <p>01 / CONFIGURE</p>
         <h2 id="predictor-title">BUILD THE SPECS</h2>
       </div>
 
-      <form id="prediction-form" novalidate>
+      <form id="prediction-form" data-reveal-stagger novalidate>
         <fieldset>
           <legend><span>01</span> Core specifications</legend>
-          <div class="field-grid">
+          <div class="field-grid" data-reveal-stagger>
             <label class="field">
               <span>Capacity <b>(GB)</b></span>
               <small>Memory capacity</small>
@@ -89,7 +102,7 @@
 
         <fieldset>
           <legend><span>02</span> Module details</legend>
-          <div class="field-grid">
+          <div class="field-grid" data-reveal-stagger>
             <label class="field">
               <span>Warranty <b>(Years)</b></span>
               <small>Manufacturer coverage</small>
@@ -130,7 +143,7 @@
 
         <fieldset>
           <legend><span>03</span> Features</legend>
-          <div class="field-grid three-up">
+          <div class="field-grid three-up" data-reveal-stagger>
             <label class="field">
               <span>Use Case</span>
               <small>Primary purpose</small>
@@ -171,7 +184,7 @@
         </div>
       </form>
 
-      <section class="result" id="result" aria-live="polite" hidden>
+      <section class="result" id="result" aria-live="polite" data-reveal hidden>
         <div class="result-summary">
           <p>ESTIMATED MARKET VALUE</p>
           <div class="price" id="predicted-price">$0.00</div>
@@ -188,7 +201,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer data-reveal-stagger>
     <span>RAM WORTH / EST. 2026</span>
     <span>DATA-DRIVEN MEMORY PRICING</span>
   </footer>

@@ -1,3 +1,64 @@
+function initScrollReveal() {
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window)) return;
+
+  document.querySelectorAll("[data-reveal-stagger]").forEach((group) => {
+    Array.from(group.children).forEach((element, index) => {
+      element.setAttribute("data-reveal", "");
+      element.style.setProperty("--reveal-delay", `${Math.min(index * 90, 360)}ms`);
+    });
+  });
+
+  document.body.classList.add("has-scroll-reveal");
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -32px 0px"
+  });
+
+  document.querySelectorAll("[data-reveal]").forEach((element) => {
+    revealObserver.observe(element);
+  });
+}
+
+initScrollReveal();
+
+const themeToggle = document.querySelector("#theme-toggle");
+const themeToggleIcon = themeToggle.querySelector(".theme-toggle-icon");
+const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
+const themeStorageKey = "ram-worth-theme";
+
+function setTheme(isDark, persist = true) {
+  const theme = isDark ? "dark" : "light";
+  document.body.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+  themeToggleIcon.textContent = isDark ? "☀" : "☾";
+  themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode";
+
+  if (persist) {
+    try {
+      localStorage.setItem(themeStorageKey, theme);
+    } catch (error) {
+      console.warn("Unable to save the theme preference.", error);
+    }
+  }
+}
+
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem(themeStorageKey) || "light";
+} catch (error) {
+  console.warn("Unable to load the saved theme preference.", error);
+}
+setTheme(savedTheme === "dark", false);
+themeToggle.addEventListener("click", () => {
+  setTheme(document.body.dataset.theme !== "dark");
+});
+
 const form = document.querySelector("#prediction-form");
 const formMessage = document.querySelector("#form-message");
 const result = document.querySelector("#result");
@@ -50,7 +111,7 @@ function setLoading(isLoading) {
 
 function extractPrediction(data) {
   if (typeof data === "number") return data;
-  return data.predicted_price ?? data.prediction ?? data.price_usd ?? data.price;
+  return data.prediction.usd;
 }
 
 function formatSpecValue(key, value) {
@@ -113,13 +174,14 @@ form.addEventListener("submit", async (event) => {
   result.hidden = true;
 
   try {
-    const response = await fetch("/prediction", {
+    const response = await fetch("http://127.0.0.1:8000/data_features", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
     if (!response.ok) {
+
       let detail = "Unable to calculate a price.";
       try {
         const errorBody = await response.json();
