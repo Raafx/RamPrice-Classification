@@ -1,3 +1,4 @@
+from pathlib import Path
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,11 +27,13 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "gb_model_pipeline.joblib"
 
 
 @app.post("/data_features")
 async def predict(data:DataInputFeatures):
-    model = joblib.load("../models/gb_model_pipeline.joblib")
+    model = joblib.load(MODEL_PATH)
     
     data_input = pd.DataFrame([data.model_dump()])
     
