@@ -68,7 +68,7 @@ const submitButton = form.querySelector('button[type="submit"]');
 const buttonLabel = submitButton.querySelector(".button-label");
 const resetButton = document.querySelector("#reset-result");
 
-const API_URL = "http://ram-worth-api.vercel.app/data_features"
+const API_URL = "https://ram-worth-api.vercel.app/data_features"
 
 function getPayload() {
   const data = new FormData(form);
