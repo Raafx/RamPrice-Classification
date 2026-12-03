@@ -68,6 +68,8 @@ const submitButton = form.querySelector('button[type="submit"]');
 const buttonLabel = submitButton.querySelector(".button-label");
 const resetButton = document.querySelector("#reset-result");
 
+const API_URL = "http://127.0.0.1:8000/data_features"
+
 function getPayload() {
   const data = new FormData(form);
   const payload = {
@@ -174,7 +176,7 @@ form.addEventListener("submit", async (event) => {
   result.hidden = true;
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/data_features", {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
