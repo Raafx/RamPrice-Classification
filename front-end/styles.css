@@ -36,7 +36,7 @@ body[data-theme="dark"] {
   --input-surface: #171d27;
   --muted: #aeb9c8;
   --soft-border: #465365;
-  --hero-bg: #202a38;
+  --hero-bg: var(--paper);
   --hero-text: #eef2f8;
   --hero-muted: #c1cada;
   --hero-highlight: var(--green);
@@ -153,7 +153,6 @@ button, input, select { font: inherit; }
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   align-items: stretch;
   background: var(--hero-bg);
-  border-bottom: var(--border);
   overflow: hidden;
 }
 
